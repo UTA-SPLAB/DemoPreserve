@@ -1,4 +1,3 @@
-# DemoPreserve
 # Demographic-Preserving Face Obfuscation via Constrained Latent Editing
 
 Code and tests for PoPETs paper 166. The method edits StyleGAN2 latents
@@ -66,4 +65,3 @@ On a Linux research host, `python3 inventory_archive.py` reports aggregate
 sizes for known project and dependency folders and checks for same-named
 folders on the mounted archive. It does not copy, move, or remove files.
 A same-named folder is not proof of a complete or identical copy.
-
