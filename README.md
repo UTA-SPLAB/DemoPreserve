@@ -1,2 +1,69 @@
 # DemoPreserve
-Demographic-Preserving Face Obfuscation via Constrained Latent Editing
+# Demographic-Preserving Face Obfuscation via Constrained Latent Editing
+
+Code and tests for PoPETs paper 166. The method edits StyleGAN2 latents
+while constraining selected linear attribute scores. The experiments
+evaluate demographic prediction agreement, verifier rejection and subgroup
+disparities, and residual cross-photo linkability.
+
+## Offline checks
+
+```sh
+python3 -B test_modules.py
+```
+
+The tests require Python 3.8 or later and use synthetic inputs. They check
+Python syntax, projection, cross-photo pairing, and selected metric logic;
+they do not run model inference or reproduce paper results. NumPy enables
+the additional numerical checks. Use `--stdlib-only` to deliberately skip
+those checks. Bash syntax is also checked when Bash is available on a
+Unix-like host. No credentials, face images, weights, or GPU are needed.
+
+## Code
+
+| Path | Purpose |
+| --- | --- |
+| `code/curation/`, `code/inversion/` | Subset preparation, inventory checks, and StyleGAN2 inversion |
+| `code/modeling/`, `code/generation/` | Constrained latent edits, C3 operating points, and generative baselines |
+| `code/evaluation/` | Demographic agreement, ArcFace comparisons, and explicit commercial verifier workflows |
+| `code/revision/` | Identity-overlap screening, repeated-release linkability, limited adaptive verification, and the screened BFW summaries |
+| `environments/` | Historical environment roles, runtime requirements, and installation notes |
+
+## Reproduction inputs
+
+The archive layout expected by the C3 launcher is separate from this repository:
+`private/data` holds prepared cohorts, latents, and edited variants;
+`private/models` holds trusted historical checkpoints and learned boundaries;
+`code/vendor` holds compatible upstream implementations. See
+[Environment setup](environments/README.md) for runtime and checkpoint details.
+Private records and score caches are not part of this repository.
+
+With appropriate access to a separately prepared archive, a read-only image
+and pair inventory check can be run as follows. Validation reports are written
+to the run root; model inference requires the explicit `--run` flag.
+
+```sh
+export POPETS166_ARCHIVE_ROOT=/path/to/controlled/artifact
+bash run_c3.sh arcface BFW --run-root /path/to/private/runs
+bash run_c3.sh --help
+```
+
+Use the exact archived inputs to compare with the paper. Subset100 has
+1,600 photos. The balanced BFW input has 1,312 photos; the final
+overlap-screened BFW results use 631 identities after exclusion. The input
+inventory check is not a computation of those screened results. Some
+historical scripts use layout-specific defaults; supply explicit local
+paths and the compatible environment for each stage. External API calls
+are not part of the default tests or the C3 launcher.
+
+Raw and generated face images, inversion latents, identity-linked manifests,
+embedding caches, and credentials are not public artifacts. Dataset and
+model access and redistribution are subject to their respective terms.
+
+## Storage inventory
+
+On a Linux research host, `python3 inventory_archive.py` reports aggregate
+sizes for known project and dependency folders and checks for same-named
+folders on the mounted archive. It does not copy, move, or remove files.
+A same-named folder is not proof of a complete or identical copy.
+
