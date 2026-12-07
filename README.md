@@ -5,6 +5,11 @@ while constraining selected linear attribute scores. The experiments
 evaluate demographic prediction agreement, verifier rejection and subgroup
 disparities, and residual cross-photo linkability.
 
+Start with [Data, models, and access](DATA_AND_MODELS.md) for upstream
+dataset links, checkpoint provenance, and the expected input layout.
+The [artifact appendix](ARTIFACT-APPENDIX.md) describes the tests,
+evaluation workflows, and limitations for the PoPETs artifact.
+
 ## Offline checks
 
 ```sh
