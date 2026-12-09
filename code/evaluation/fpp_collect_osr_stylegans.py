@@ -17,34 +17,26 @@ SLEEP_BETWEEN = 0.8  # seconds between successful calls
 FACEPP_URL = "https://api-us.faceplusplus.com/facepp/v3/compare"
 IMG_EXTS = {".jpg", ".jpeg", ".png", ".bmp"}
 
-# Working keys (the ones that succeeded for you)
-KEY_POOLS = [
-    {
-        "name": "Ver1",
-        "api_key": "eRlVqQyzTLBlIM3ImeflMM4LI5ORWfmM",
-        "api_secret": "s7ybMdPW96BtMfP8_6yx7vR4BdkFVoOo",
-    },
-    {
-        "name": "Ver2",
-        "api_key": "LjIlSAsBkrqM3l1Gn9P2xVCkkHuYoAC5",
-        "api_secret": "vQBrsIbQFwxj50XD7NZK8K1eZnf87Aoo",
-    },
-    {
-        "name": "Atr1",
-        "api_key": "2aswYkqq7NHg6imQ7TpqiOQr71y3SQy5",
-        "api_secret": "mJMPeqhZs04Aa8DRijdBnifSflLBxRAa",
-    },
-    {
-        "name": "Atr3",
-        "api_key": "zzIG42MXZ-4C-aLzSwNtjL1hEKPKhnWb",
-        "api_secret": "GJXvOTLU-FJInCxPI5dMW8ZBcgYQhz_Y",
-    },
-]
+KEY_POOLS = []
 
 OUT_DIR = "facepp_stylegan_osr"
-os.makedirs(OUT_DIR, exist_ok=True)
 
 # ================= UTILS =====================
+
+def load_key_pools():
+    """Read user-supplied credentials without storing them in source or outputs."""
+    pools = []
+    for suffix in ("", "_2", "_3", "_4"):
+        key = os.environ.get("FACEPP_API_KEY" + suffix)
+        secret = os.environ.get("FACEPP_API_SECRET" + suffix)
+        if bool(key) != bool(secret):
+            raise SystemExit("Set both FACEPP_API_KEY{0} and FACEPP_API_SECRET{0}.".format(suffix))
+        if key and secret:
+            pools.append({"name": "Face++" + suffix, "api_key": key, "api_secret": secret})
+    if not pools:
+        raise SystemExit("Set FACEPP_API_KEY and FACEPP_API_SECRET before running Face++ collection.")
+    return pools
+
 
 def is_img(fname):
     return os.path.splitext(fname)[1].lower() in IMG_EXTS
@@ -242,6 +234,9 @@ def process_set(set_name):
         print(f"(results written to {csv_name})\n")
 
 def main():
+    global KEY_POOLS
+    KEY_POOLS = load_key_pools()
+    os.makedirs(OUT_DIR, exist_ok=True)
     print(f"[INFO] ORIG_ROOT = {ORIG_ROOT}")
     print(f"[INFO] STYLEGAN_ROOT_BASE = {STYLEGAN_ROOT_BASE}")
     for set_name in STYLEGAN_SETS:

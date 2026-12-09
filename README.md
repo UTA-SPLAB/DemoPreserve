@@ -10,6 +10,13 @@ dataset links, checkpoint provenance, and the expected input layout.
 The [artifact appendix](ARTIFACT-APPENDIX.md) describes the tests,
 evaluation workflows, and limitations for the PoPETs artifact.
 
+To test on the complete curated BFW and Subset100 cohorts rather than the
+synthetic fixtures, download [DemoPreserve Data v1 from Zenodo](https://doi.org/10.5281/zenodo.25021903)
+and follow the [full-cohort setup and test instructions](DATA_AND_MODELS.md#full-cohort-download-and-tests).
+The deposit provides the original and C3-edited images, matching latents,
+and the custom race checkpoint. The repository holds the software and a
+[checksum manifest](DATA_FILES.sha256), not the large downloads.
+
 ## Offline checks
 
 ```sh
@@ -60,13 +67,6 @@ historical scripts use layout-specific defaults; supply explicit local
 paths and the compatible environment for each stage. External API calls
 are not part of the default tests or the C3 launcher.
 
-Raw and generated face images, inversion latents, identity-linked manifests,
-embedding caches, and credentials are not public artifacts. Dataset and
-model access and redistribution are subject to their respective terms.
-
-## Storage inventory
-
-On a Linux research host, `python3 inventory_archive.py` reports aggregate
-sizes for known project and dependency folders and checks for same-named
-folders on the mounted archive. It does not copy, move, or remove files.
-A same-named folder is not proof of a complete or identical copy.
+The Zenodo release contains curated reproduction inputs, not the full
+research archive. Identity-linked audit records, embedding caches,
+raw service responses, and credentials are not shipped with the code.
