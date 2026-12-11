@@ -1,5 +1,8 @@
 # Demographic-Preserving Face Obfuscation via Constrained Latent Editing
 
+[Paper (arXiv)](https://arxiv.org/abs/YOUR_ARXIV_ID) |
+[Dataset (Zenodo)](https://doi.org/10.5281/zenodo.25021903)
+
 Code and tests for PoPETs paper 166. The method edits StyleGAN2 latents
 while constraining selected linear attribute scores. The experiments
 evaluate demographic prediction agreement, verifier rejection and subgroup
